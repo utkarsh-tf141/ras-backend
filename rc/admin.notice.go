@@ -134,7 +134,7 @@ func postReminderHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			return
 		}
 
-		mail_channel <- mail.GenerateMails(emails, "Notice: "+notice.Title, notice.Description)
+		mail_channel <- mail.GenerateMailsFrom("rc.notice_reminder", emails, "Notice: "+notice.Title, notice.Description)
 
 		ctx.JSON(http.StatusOK, gin.H{"status": "mail sent"})
 	}

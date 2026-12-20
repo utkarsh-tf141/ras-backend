@@ -17,7 +17,7 @@ func godSignUpHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			ctx.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Only God can sign up for GOD"})
 			return
 		}
-		
+
 		var req User
 
 		err := ctx.ShouldBindJSON(&req)
@@ -45,7 +45,7 @@ func godSignUpHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			return
 		}
 
-		mail_channel <- mail.GenerateMail(req.UserID, "Registered on RAS", "Dear "+req.Name+",\n\nYou have been registered as an Admin.\n"+"Your new credentials are: \n\nUser ID: "+req.UserID+"\nPassword: "+pass)
+		mail_channel <- mail.GenerateMailFrom("auth.god_signup", req.UserID, "Registered on RAS", "Dear "+req.Name+",\n\nYou have been registered as an Admin.\n"+"Your new credentials are: \n\nUser ID: "+req.UserID+"\nPassword: "+pass)
 
 		logrus.Info("Admin registered: ", req.UserID, " by ", middleware.GetUserID(ctx), " with id ", id)
 		ctx.JSON(http.StatusOK, gin.H{"id": id})

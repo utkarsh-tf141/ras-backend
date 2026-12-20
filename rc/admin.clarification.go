@@ -46,8 +46,8 @@ func postClarificationHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			return
 		}
 
-		mail_channel <- mail.GenerateMail(student.Email, "Asking Clarification", request.Clarification)
-		mail_channel <- mail.GenerateMail(
+		mail_channel <- mail.GenerateMailFrom("rc.clarification_request", student.Email, "Asking Clarification", request.Clarification)
+		mail_channel <- mail.GenerateMailFrom("rc.clarification_confirmation",
 			middleware.GetUserID(ctx),
 			"Clarification Requested from "+student.Name,
 			"Dear "+middleware.GetUserID(ctx)+

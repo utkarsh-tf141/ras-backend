@@ -120,7 +120,7 @@ func bulkFreezeStudentsHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 
 		msg += " by the coordinators.\n\n"
 
-		mail_channel <- mail.GenerateMails(req.Emails, "Action taken on Account", msg)
+		mail_channel <- mail.GenerateMailsFrom("rc.student_freeze", req.Emails, "Action taken on Account", msg)
 
 		ctx.JSON(http.StatusOK, gin.H{"status": "froze students"})
 	}
@@ -182,7 +182,7 @@ func postStudentsHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			return
 		}
 
-		mail_channel <- mail.GenerateMails(regEmails, "Registered in Recruitment Cycle", "Dear student,\n\nYou have been registered in a Recruitment Cycle.\n\n Please answer enrollment questions and proceed to the next steps.")
+		mail_channel <- mail.GenerateMailsFrom("rc.student_registration", regEmails, "Registered in Recruitment Cycle", "Dear student,\n\nYou have been registered in a Recruitment Cycle.\n\n Please answer enrollment questions and proceed to the next steps.")
 
 		user := middleware.GetUserID(ctx)
 		num := len(students)
@@ -235,6 +235,7 @@ func syncStudentsHandler(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, gin.H{"status": "synced student data"})
 }
+
 // handler not in use
 // func deregisterAllStudentsHandler(ctx *gin.Context) {
 // 	middleware.EnsureAdmin()(ctx)
@@ -242,7 +243,7 @@ func syncStudentsHandler(ctx *gin.Context) {
 // 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "RC is active"})
 // 		return
 // 	}
-	
+
 // 	rid, err := util.ParseUint(ctx.Param("rid"))
 // 	if err != nil {
 // 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})

@@ -48,7 +48,7 @@ func resetPasswordHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 		}
 
 		logrus.Infof("Password of %s reset successfully", resetPasswordReq.UserID)
-		mail_channel <- mail.GenerateMail(resetPasswordReq.UserID, "Password Reset Successful", "Your password has been reset successfully.")
+		mail_channel <- mail.GenerateMailFrom("auth.user_password_reset", resetPasswordReq.UserID, "Password Reset Successful", "Your password has been reset successfully.")
 
 		ctx.JSON(http.StatusOK, gin.H{"status": "Successfully reset password"})
 	}

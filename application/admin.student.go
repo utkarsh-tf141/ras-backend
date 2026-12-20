@@ -135,13 +135,13 @@ func postStudentsByEventHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			msg += "You have been recruited by " + proforma.CompanyName
 			msg += " in the profile of " + proforma.Profile
 
-			mail_channel <- mail.GenerateMails(req.Emails, "Congratulations", msg)
+			mail_channel <- mail.GenerateMailsFrom("application.student_recruited", req.Emails, "Congratulations", msg)
 		} else {
 			msg := "Dear student" + "\n\n"
 			msg += "You have advanced to the stage of " + evnt.Name + " for the recruitment process of profile "
 			msg += proforma.Profile + " by " + proforma.CompanyName + "."
 
-			mail_channel <- mail.GenerateMails(req.Emails, "Update on Application", msg)
+			mail_channel <- mail.GenerateMailsFrom("application.student_application_update", req.Emails, "Update on Application", msg)
 		}
 
 		ctx.JSON(http.StatusOK, gin.H{"success": "Students added successfully"})

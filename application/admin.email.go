@@ -36,7 +36,7 @@ func proformaEmailHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 			return
 		}
 
-		mail_channel <- mail.GenerateMails(studentEmails, request.Subject, request.Body)
+		mail_channel <- mail.GenerateMailsFrom("application.proforma_email", studentEmails, request.Subject, request.Body)
 		ctx.JSON(http.StatusOK, gin.H{"status": "email sent"})
 	}
 }

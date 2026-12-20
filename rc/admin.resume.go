@@ -104,7 +104,7 @@ func putResumeVerifyHandler(mail_channel chan mail.Mail) gin.HandlerFunc {
 		} else {
 			msg += "REJECTED"
 		}
-		mail_channel <- mail.GenerateMail(student.Email, "Action taken on resume", msg)
+		mail_channel <- mail.GenerateMailFrom("rc.resume_review", student.Email, "Action taken on resume", msg)
 
 		ctx.JSON(http.StatusOK, gin.H{"status": true})
 	}
